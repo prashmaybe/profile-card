@@ -1,0 +1,253 @@
+.boodoo-profile-card {
+  --pc-bg: var(--boodoo-surface, #ffffff);
+  --pc-border: var(--boodoo-border, #eceef1);
+  --pc-text: var(--boodoo-text, #111827);
+  --pc-muted: var(--boodoo-text-muted, #6b7280);
+  --pc-btn-bg: #f3f4f6;
+  --pc-btn-border: #e5e7eb;
+  --pc-btn-text: #111827;
+  --pc-btn-hover: #e5e7eb;
+  --pc-verified: #22c55e;
+  --pc-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.16);
+  --pc-radius: 32px;
+  --pc-inner-radius: 24px;
+
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  border-radius: var(--pc-radius);
+  background-color: var(--pc-bg);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow);
+  color: var(--pc-text);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card,
+.boodoo-profile-card.is-dark {
+  --pc-bg: #222224;
+  --pc-border: #323236;
+  --pc-text: #f9fafb;
+  --pc-muted: #9ca3af;
+  --pc-btn-bg: #323236;
+  --pc-btn-border: #3f3f46;
+  --pc-btn-text: #f9fafb;
+  --pc-btn-hover: #3f3f46;
+  --pc-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.55);
+}
+
+.boodoo-profile-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--pc-inner-radius);
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.boodoo-profile-card__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.boodoo-profile-card__body {
+  padding: 18px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.boodoo-profile-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.boodoo-profile-card__name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--pc-text);
+}
+
+.boodoo-profile-card__verified {
+  color: var(--pc-verified);
+  font-size: 1.125rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.boodoo-profile-card__bio {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--pc-muted);
+}
+
+.boodoo-profile-card__footer {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.boodoo-profile-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.boodoo-profile-card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--pc-text);
+}
+
+.boodoo-profile-card__stat i {
+  font-size: 1rem;
+  color: var(--pc-muted);
+  font-weight: 400;
+}
+
+.boodoo-profile-card__follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  border: 1px solid var(--pc-btn-border);
+  background-color: var(--pc-btn-bg);
+  color: var(--pc-btn-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.boodoo-profile-card__follow:hover {
+  background-color: var(--pc-btn-hover);
+}
+
+.boodoo-profile-card__follow:active {
+  transform: scale(0.97);
+}
+
+/* ── Overlay / Full-bleed variant ───────────────────────────────────────── */
+
+.boodoo-profile-card--overlay .boodoo-profile-card__frame {
+  position: relative;
+  border-radius: var(--pc-inner-radius);
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 3 / 4.2;
+}
+
+.boodoo-profile-card--overlay .boodoo-profile-card__media {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.boodoo-profile-card--overlay .boodoo-profile-card__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.82) 32%,
+    rgba(255, 255, 255, 0.25) 54%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  backdrop-filter: blur(0px);
+}
+
+.boodoo-profile-card--overlay .boodoo-profile-card__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 18px 18px;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.boodoo-profile-card--overlay .boodoo-profile-card__follow {
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.2);
+}
+
+.boodoo-profile-card--overlay .boodoo-profile-card__follow:hover {
+  background-color: #f3f4f6;
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__scrim,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__scrim,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__scrim {
+  background: linear-gradient(
+    to top,
+    rgba(24, 24, 27, 0.92) 0%,
+    rgba(24, 24, 27, 0.62) 34%,
+    rgba(24, 24, 27, 0.16) 56%,
+    rgba(24, 24, 27, 0) 72%
+  );
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__body,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__body,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__body {
+  background: linear-gradient(
+    to top,
+    rgba(24, 24, 27, 0.72) 0%,
+    rgba(24, 24, 27, 0) 100%
+  );
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__name,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__name,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__name,
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__stat,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__stat,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__stat,
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__stat i,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__stat i,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__stat i {
+  color: #ffffff;
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__bio,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__bio,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__bio {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-boodoo-theme="dark"] .boodoo-profile-card--overlay .boodoo-profile-card__verified,
+.boodoo-profile-card--overlay.is-dark .boodoo-profile-card__verified,
+.boodoo-profile-card--overlay.is-dark-overlay .boodoo-profile-card__verified {
+  color: #ffffff;
+}

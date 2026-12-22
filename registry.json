@@ -1,0 +1,34 @@
+{
+  "name": "profile-card",
+  "version": "1.0.0",
+  "description": "Profile card component matching Figma light, dark, and overlay (glass) variants using Boodoo semantic tokens.",
+  "layer": "organism",
+  "stacks": ["html", "react", "react-native"],
+  "repository": "https://github.com/prashmaybe/profile-card",
+  "files": [
+    "html/profile-card.css",
+    "html/profile-card.html",
+    "react/ProfileCard.tsx",
+    "react-native/ProfileCard.tsx"
+  ],
+  "variants": {
+    "default": {
+      "description": "Split card with rounded inset photo (light/dark via data-boodoo-theme)",
+      "files": [
+        "html/profile-card.css",
+        "html/profile-card.html",
+        "react/ProfileCard.tsx",
+        "react-native/ProfileCard.tsx"
+      ]
+    },
+    "overlay": {
+      "description": "Full-bleed portrait with frosted gradient scrim (light/dark via data-boodoo-theme)",
+      "files": [
+        "html/profile-card.css",
+        "html/profile-card.html",
+        "react/ProfileCard.tsx",
+        "react-native/ProfileCard.tsx"
+      ]
+    }
+  }
+}
