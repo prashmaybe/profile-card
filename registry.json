@@ -1,9 +1,15 @@
 {
+  "slug": "profile-card",
   "name": "profile-card",
+  "title": "Profile Card",
   "version": "1.0.0",
+  "minBoodooVersion": "1.0.0",
+  "maxBoodooVersion": "1.4.6",
   "description": "Profile card component matching Figma light, dark, and overlay (glass) variants using Boodoo semantic tokens.",
   "layer": "organism",
+  "platforms": ["html", "react", "react-native"],
   "stacks": ["html", "react", "react-native"],
+  "repoUrl": "https://github.com/prashmaybe/profile-card",
   "repository": "https://github.com/prashmaybe/profile-card",
   "files": [
     "html/profile-card.css",
