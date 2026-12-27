@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-boodoo-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card — Live Preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boodoo@1.4.7/dist/css/boodoo.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/haticons@1.0.5/dist/css/haticons.min.css" />
+  <link rel="stylesheet" href="../html/profile-card.css" />
+</head>
+
+<body>
+  <main class="container py-2">
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
+      <div>
+        <h1 class="fs-2xl fw-bold mb-0.5">Profile Card</h1>
+        <p class="text-muted fs-sm mb-0">
+          <span>Interactive live preview of default and overlay variants in light and dark themes.</span>
+        </p>
+      </div>
+      <button id="theme-toggle" type="button" class="btn btn-outline-secondary">
+        <i class="hi-moon" aria-hidden="true"></i>
+        <span>Toggle Dark Mode</span>
+      </button>
+    </section>
+
+    <section class="d-flex flex-wrap gap-2 align-items-start">
+      <article class="boodoo-profile-card" aria-label="Profile card for Sophie Bennett">
+        <div class="boodoo-profile-card__media">
+          <img
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+            alt="Portrait of Sophie Bennett"
+            class="boodoo-profile-card__img"
+            loading="lazy"
+          />
+        </div>
+        <div class="boodoo-profile-card__body">
+          <div class="boodoo-profile-card__header">
+            <h2 class="boodoo-profile-card__name">Sophie Bennett</h2>
+            <span class="boodoo-profile-card__verified" aria-label="Verified account" title="Verified">
+              <i class="hi-check-circle" aria-hidden="true"></i>
+            </span>
+          </div>
+          <p class="boodoo-profile-card__bio">
+            <span>Product Designer who focuses on simplicity &amp; usability.</span>
+          </p>
+          <div class="boodoo-profile-card__footer">
+            <div class="boodoo-profile-card__stats">
+              <span class="boodoo-profile-card__stat" aria-label="312 followers">
+                <i class="hi-user" aria-hidden="true"></i>
+                <span>312</span>
+              </span>
+              <span class="boodoo-profile-card__stat" aria-label="48 projects">
+                <i class="hi-checkbox" aria-hidden="true"></i>
+                <span>48</span>
+              </span>
+            </div>
+            <button type="button" class="boodoo-profile-card__follow" aria-pressed="false">
+              <span>Follow</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="boodoo-profile-card boodoo-profile-card--overlay" aria-label="Overlay profile card for Sophie Bennett">
+        <div class="boodoo-profile-card__frame">
+          <div class="boodoo-profile-card__media">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80"
+              alt="Portrait of Sophie Bennett"
+              class="boodoo-profile-card__img"
+              loading="lazy"
+            />
+          </div>
+          <div class="boodoo-profile-card__scrim" aria-hidden="true"></div>
+          <div class="boodoo-profile-card__body">
+            <div class="boodoo-profile-card__header">
+              <h2 class="boodoo-profile-card__name">Sophie Bennett</h2>
+              <span class="boodoo-profile-card__verified" aria-label="Verified account" title="Verified">
+                <i class="hi-check-circle" aria-hidden="true"></i>
+              </span>
+            </div>
+            <p class="boodoo-profile-card__bio">
+              <span>A Product Designer focused on intuitive user experiences.</span>
+            </p>
+            <div class="boodoo-profile-card__footer">
+              <div class="boodoo-profile-card__stats">
+                <span class="boodoo-profile-card__stat" aria-label="312 followers">
+                  <i class="hi-user" aria-hidden="true"></i>
+                  <span>312</span>
+                </span>
+                <span class="boodoo-profile-card__stat" aria-label="48 projects">
+                  <i class="hi-checkbox" aria-hidden="true"></i>
+                  <span>48</span>
+                </span>
+              </div>
+              <button type="button" class="boodoo-profile-card__follow" aria-pressed="false">
+                <span>Follow</span>
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="../js/profile-card.js"></script>
+  <script type="module">
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-boodoo-theme') === 'dark';
+      root.setAttribute('data-boodoo-theme', isDark ? 'light' : 'dark');
+    });
+  </script>
+</body>
+
+</html>

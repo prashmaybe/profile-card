@@ -2,20 +2,25 @@
   "slug": "profile-card",
   "name": "profile-card",
   "title": "Profile Card",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minBoodooVersion": "1.0.0",
-  "maxBoodooVersion": "1.4.6",
+  "maxBoodooVersion": "1.4.7",
   "description": "Profile card component matching Figma light, dark, and overlay (glass) variants using Boodoo semantic tokens.",
   "layer": "organism",
-  "platforms": ["html", "react", "react-native"],
-  "stacks": ["html", "react", "react-native"],
+  "platforms": ["html", "js", "react", "vue", "react-native"],
+  "stacks": ["html", "js", "react", "vue", "react-native"],
+  "dependencies": {},
+  "preview": "preview/index.html",
   "repoUrl": "https://github.com/prashmaybe/profile-card",
   "repository": "https://github.com/prashmaybe/profile-card",
   "files": [
     "html/profile-card.css",
     "html/profile-card.html",
+    "js/profile-card.js",
     "react/ProfileCard.tsx",
-    "react-native/ProfileCard.tsx"
+    "vue/ProfileCard.vue",
+    "react-native/ProfileCard.tsx",
+    "preview/index.html"
   ],
   "variants": {
     "default": {
@@ -23,7 +28,9 @@
       "files": [
         "html/profile-card.css",
         "html/profile-card.html",
+        "js/profile-card.js",
         "react/ProfileCard.tsx",
+        "vue/ProfileCard.vue",
         "react-native/ProfileCard.tsx"
       ]
     },
@@ -32,7 +39,9 @@
       "files": [
         "html/profile-card.css",
         "html/profile-card.html",
+        "js/profile-card.js",
         "react/ProfileCard.tsx",
+        "vue/ProfileCard.vue",
         "react-native/ProfileCard.tsx"
       ]
     }
